@@ -4,355 +4,378 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b0e14">
-  <meta name="description" content="SLICKZ HUB - Loja de produtos digitais.">
-  <title>SLICKZ HUB | Loja Gamer</title>
-
+  <meta name="theme-color" content="#08080d">
+  <meta name="description" content="SLICKZ HUB - Loja Premium de recursos Roblox.">
+  <title>SLICKZ HUB | Premium Store</title>
+  <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-  <header class="navbar">
-    <a href="#inicio" class="logo">
-      <span class="logo-icon">S</span>
-      SLICKZ<span class="purple">HUB</span>
-    </a>
+  <div class="background-glow"></div>
 
-    <nav class="nav-links" id="navLinks">
-      <a href="#inicio">Início</a>
-      <a href="#scripts">Produtos</a>
-      <a href="#como-funciona">Como funciona</a>
-      <a href="#suporte">Suporte</a>
-    </nav>
+  <header class="header">
+    <div class="container nav-container">
 
-    <div class="nav-actions">
+      <a href="#inicio" class="logo">
+        <span class="logo-icon">S</span>
+        <span>SLICKZ<span class="purple"> HUB</span></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+        ☰
+      </button>
+
+      <nav class="nav" id="navigation">
+        <a href="#inicio">Início</a>
+        <a href="#produtos">Produtos</a>
+        <a href="#sobre">Sobre nós</a>
+        <a href="#avaliacoes">Avaliações</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
       <button class="cart-button" id="openCart">
-        <span>🛒</span> Carrinho
+        🛒 <span>Carrinho</span>
         <span class="cart-count" id="cartCount">0</span>
       </button>
-      <button class="menu-button" id="menuButton" aria-label="Abrir menu">☰</button>
+
     </div>
   </header>
 
   <main>
 
+    <!-- HERO -->
     <section class="hero" id="inicio">
-      <div class="hero-content">
+      <div class="container hero-content">
 
-        <div class="status">
-          <span class="status-dot"></span>
-          SLICKZ HUB • LOJA DIGITAL
+        <div class="hero-text">
+          <div class="status-label">
+            <span class="status-dot"></span>
+            LOJA PREMIUM ONLINE
+          </div>
+
+          <h1>
+            ELEVE SUA<br>
+            EXPERIÊNCIA <span class="gradient-text">ROBLOX.</span>
+          </h1>
+
+          <p>
+            Descubra recursos Premium, ferramentas e novidades
+            selecionadas para sua experiência no universo Roblox.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#produtos" class="btn-primary">
+              Explorar produtos <span>→</span>
+            </a>
+            <a href="#sobre" class="btn-secondary">
+              Conheça a loja
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div>
+              <strong>03+</strong>
+              <span>Produtos Premium</span>
+            </div>
+            <div>
+              <strong>24/7</strong>
+              <span>Loja online</span>
+            </div>
+            <div>
+              <strong>100%</strong>
+              <span>Experiência digital</span>
+            </div>
+          </div>
         </div>
 
-        <h1>
-          ELEVE SUA<br>
-          EXPERIÊNCIA <span class="gradient">ROBLOX.</span>
-        </h1>
-
-        <p>
-          Encontre produtos digitais exclusivos na SLICKZ HUB.
-          Qualidade, praticidade e acesso permanente aos produtos
-          adquiridos, conforme suas condições de uso.
-        </p>
-
-        <div class="hero-buttons">
-          <a href="#scripts" class="primary-button">Explorar produtos ↗</a>
-          <a href="#como-funciona" class="secondary-button">Saiba mais</a>
+        <div class="hero-visual">
+          <div class="hero-card">
+            <div class="hero-card-top">
+              <span>✦ SLICKZ PREMIUM</span>
+              <span class="live-badge">ONLINE</span>
+            </div>
+            <div class="hero-emblem">S</div>
+            <h2>PREMIUM<br>EXPERIENCE</h2>
+            <p>YOUR NEXT LEVEL STARTS HERE.</p>
+            <div class="hero-card-bottom">
+              <span>EXCLUSIVE COLLECTION</span>
+              <span>01 / 03</span>
+            </div>
+          </div>
+          <div class="floating-circle circle-one"></div>
+          <div class="floating-circle circle-two"></div>
         </div>
 
-        <div class="hero-stats">
+      </div>
+    </section>
+
+    <!-- BENEFÍCIOS -->
+    <section class="benefits">
+      <div class="container benefits-grid">
+        <div class="benefit">
+          <span>✦</span>
           <div>
-            <strong>100%</strong>
-            <span>Digital</span>
+            <strong>Produtos Premium</strong>
+            <p>Seleção especial</p>
           </div>
+        </div>
+        <div class="benefit">
+          <span>⚡</span>
           <div>
-            <strong>24/7</strong>
-            <span>Acesso à loja</span>
+            <strong>Compra simplificada</strong>
+            <p>Processo intuitivo</p>
           </div>
+        </div>
+        <div class="benefit">
+          <span>🔒</span>
           <div>
-            <strong>Premium</strong>
-            <span>Experiência</span>
+            <strong>Checkout organizado</strong>
+            <p>Pedido em poucos passos</p>
           </div>
         </div>
-
-      </div>
-
-      <div class="hero-visual">
-        <div class="glow"></div>
-
-        <div class="hero-card">
-          <div class="hero-card-top">
-            <span class="purple">SLICKZ HUB</span>
-            <span class="live">● ONLINE</span>
+        <div class="benefit">
+          <span>◈</span>
+          <div>
+            <strong>Experiência Premium</strong>
+            <p>Design exclusivo</p>
           </div>
-
-          <div class="hero-symbol">S</div>
-
-          <h2>PREMIUM<br>COLLECTION</h2>
-          <p>YOUR NEXT LEVEL STARTS HERE</p>
-          <div class="hero-card-line"></div>
         </div>
       </div>
     </section>
 
-    <section class="features">
+    <!-- PRODUTOS -->
+    <section class="products section" id="produtos">
+      <div class="container">
 
-      <div class="feature">
-        <span>⚡</span>
-        <div>
-          <strong>Entrega digital</strong>
-          <small>Após confirmação do pagamento</small>
-        </div>
-      </div>
-
-      <div class="feature">
-        <span>🔒</span>
-        <div>
-          <strong>Compra transparente</strong>
-          <small>Informações claras</small>
-        </div>
-      </div>
-
-      <div class="feature">
-        <span>💎</span>
-        <div>
-          <strong>Qualidade premium</strong>
-          <small>Produtos selecionados</small>
-        </div>
-      </div>
-
-    </section>
-
-    <section class="products-section" id="scripts">
-
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">NOSSA COLEÇÃO</span>
-          <h2>Produtos em destaque<span class="purple">.</span></h2>
-          <p>Explore os produtos disponíveis na SLICKZ HUB.</p>
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">NOSSA COLEÇÃO</span>
+            <h2>Produtos <span class="gradient-text">Premium</span></h2>
+            <p>Explore nossa coleção exclusiva.</p>
+          </div>
+          <span class="collection-tag">03 PRODUTOS</span>
         </div>
 
-        <span class="product-total">04 PRODUTOS</span>
-      </div>
-
-      <div class="product-grid" id="productGrid"></div>
-
-    </section>
-
-    <section class="how-section" id="como-funciona">
-
-      <div class="section-heading centered">
-        <span class="eyebrow">SIMPLES E RÁPIDO</span>
-        <h2>Como funciona<span class="purple">?</span></h2>
-        <p>Veja como adquirir seus produtos digitais.</p>
-      </div>
-
-      <div class="steps">
-
-        <article class="step">
-          <span class="step-number">01</span>
-          <div class="step-icon">🛍️</div>
-          <h3>Escolha</h3>
-          <p>Explore os produtos e escolha o que deseja adquirir.</p>
-        </article>
-
-        <article class="step">
-          <span class="step-number">02</span>
-          <div class="step-icon">🛒</div>
-          <h3>Adicione</h3>
-          <p>Adicione os produtos ao carrinho e confira seu pedido.</p>
-        </article>
-
-        <article class="step">
-          <span class="step-number">03</span>
-          <div class="step-icon">📦</div>
-          <h3>Receba</h3>
-          <p>A entrega é realizada após a confirmação do pagamento.</p>
-        </article>
+        <div class="products-grid" id="productsGrid">
+          <!-- Produtos inseridos pelo JavaScript -->
+        </div>
 
       </div>
     </section>
 
-    <section class="faq-section" id="suporte">
+    <!-- SOBRE -->
+    <section class="about section" id="sobre">
+      <div class="container about-grid">
 
-      <div class="section-heading centered">
-        <span class="eyebrow">CENTRAL DE AJUDA</span>
-        <h2>Perguntas frequentes<span class="purple">.</span></h2>
+        <div class="about-visual">
+          <div class="about-logo">S</div>
+          <span class="about-decoration">SLICKZ HUB</span>
+        </div>
+
+        <div class="about-content">
+          <span class="eyebrow">QUEM SOMOS</span>
+          <h2>Mais que uma loja.<br><span class="gradient-text">Uma experiência.</span></h2>
+
+          <p>
+            A SLICKZ HUB nasceu com o objetivo de oferecer uma
+            experiência digital moderna, organizada e profissional
+            para a comunidade Roblox.
+          </p>
+
+          <p>
+            Trabalhamos com uma seleção de recursos digitais,
+            priorizando clareza nas informações e simplicidade
+            durante a experiência de compra.
+          </p>
+
+          <div class="about-points">
+            <div>✓ Catálogo organizado</div>
+            <div>✓ Informações transparentes</div>
+            <div>✓ Experiência intuitiva</div>
+          </div>
+        </div>
+
       </div>
+    </section>
 
-      <div class="faq-list">
+    <!-- AVALIAÇÕES -->
+    <section class="reviews section" id="avaliacoes">
+      <div class="container">
 
-        <article class="faq-item">
-          <button class="faq-question">
-            Os produtos são digitais?
-            <span>+</span>
-          </button>
+        <div class="section-heading centered">
+          <span class="eyebrow">FEEDBACK</span>
+          <h2>O que dizem sobre <span class="gradient-text">nós</span></h2>
+          <p>Espaço reservado para avaliações reais de clientes.</p>
+        </div>
 
-          <div class="faq-answer">
-            Sim. Todos os produtos comercializados na SLICKZ HUB são digitais.
-          </div>
-        </article>
+        <div class="reviews-grid" id="reviewsGrid">
+          <!-- Depoimentos inseridos pelo JavaScript -->
+        </div>
 
-        <article class="faq-item">
-          <button class="faq-question">
-            Como recebo meu produto?
-            <span>+</span>
-          </button>
+      </div>
+    </section>
 
-          <div class="faq-answer">
-            A entrega é realizada após a confirmação do pagamento, conforme as instruções de entrega do produto.
-          </div>
-        </article>
+    <!-- FAQ -->
+    <section class="faq section" id="faq">
+      <div class="container faq-container">
 
-        <article class="faq-item">
-          <button class="faq-question">
-            Os produtos são permanentes?
-            <span>+</span>
-          </button>
+        <div class="section-heading centered">
+          <span class="eyebrow">DÚVIDAS FREQUENTES</span>
+          <h2>Perguntas <span class="gradient-text">frequentes</span></h2>
+        </div>
 
-          <div class="faq-answer">
-            Os produtos anunciados como permanentes oferecem acesso permanente, conforme as condições de uso informadas na compra.
-          </div>
-        </article>
+        <div class="faq-list" id="faqList">
+          <!-- Perguntas inseridas pelo JavaScript -->
+        </div>
 
-        <article class="faq-item">
-          <button class="faq-question">
-            Como entro em contato?
-            <span>+</span>
-          </button>
+      </div>
+    </section>
 
-          <div class="faq-answer">
-            Consulte os canais oficiais de atendimento da SLICKZ HUB.
-          </div>
-        </article>
-
+    <!-- CTA -->
+    <section class="cta">
+      <div class="container cta-content">
+        <span class="eyebrow">SLICKZ HUB PREMIUM</span>
+        <h2>Pronto para conhecer<br>nossa coleção?</h2>
+        <a href="#produtos" class="btn-primary">
+          Ver produtos disponíveis →
+        </a>
       </div>
     </section>
 
   </main>
 
+  <!-- FOOTER -->
   <footer class="footer">
-    <div class="footer-main">
+    <div class="container">
 
-      <div>
-        <a href="#inicio" class="logo">
-          <span class="logo-icon">S</span>
-          SLICKZ<span class="purple">HUB</span>
-        </a>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#inicio" class="logo">
+            <span class="logo-icon">S</span>
+            SLICKZ<span class="purple"> HUB</span>
+          </a>
+          <p>
+            Sua experiência Premium no universo Roblox.
+            Tecnologia, organização e estilo.
+          </p>
+        </div>
 
-        <p>O próximo nível dos seus projetos começa aqui.</p>
+        <div>
+          <h3>NAVEGAÇÃO</h3>
+          <a href="#inicio">Início</a>
+          <a href="#produtos">Produtos</a>
+          <a href="#sobre">Sobre nós</a>
+          <a href="#faq">FAQ</a>
+        </div>
+
+        <div>
+          <h3>INFORMAÇÕES</h3>
+          <a href="#faq">Perguntas frequentes</a>
+          <a href="#sobre">Nossa loja</a>
+          <a href="#produtos">Catálogo</a>
+        </div>
+
+        <div>
+          <h3>REDES SOCIAIS</h3>
+          <a href="#" target="_blank" rel="noopener">Instagram</a>
+          <a href="#" target="_blank" rel="noopener">YouTube</a>
+          <a href="#" target="_blank" rel="noopener">TikTok</a>
+          <p class="footer-contact">Contato: [adicione seu e-mail]</p>
+        </div>
       </div>
 
-      <div class="footer-links">
-        <strong>Links rápidos</strong>
-        <a href="#inicio">Início</a>
-        <a href="#scripts">Produtos</a>
-        <a href="#como-funciona">Como funciona</a>
+      <div class="footer-bottom">
+        <p>© <span id="currentYear"></span> SLICKZ HUB. Todos os direitos reservados.</p>
+        <span>DESENVOLVIDO COM ✦</span>
       </div>
 
-      <div class="footer-links">
-        <strong>Comunidade</strong>
-        <a href="#" id="discordLink" target="_blank" rel="noopener">Discord</a>
-        <a href="#" id="whatsappLink" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="#termos">Termos de uso</a>
-      </div>
-
-    </div>
-
-    <div class="footer-bottom" id="termos">
-      <p>© 2026 SLICKZ HUB. Todos os direitos reservados.</p>
-      <p>Não afiliado, patrocinado ou endossado pela Roblox Corporation.</p>
     </div>
   </footer>
 
   <!-- CARRINHO -->
+  <div class="overlay" id="overlay"></div>
 
-  <div class="overlay" id="cartOverlay">
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <div>
+        <span class="eyebrow">SUA COMPRA</span>
+        <h2>Carrinho</h2>
+      </div>
+      <button class="close-button" id="closeCart" aria-label="Fechar">✕</button>
+    </div>
 
-    <div class="modal cart-modal">
+    <div class="cart-items" id="cartItems">
+      <div class="empty-cart">
+        <span>🛒</span>
+        <h3>Seu carrinho está vazio</h3>
+        <p>Adicione algum produto para continuar.</p>
+      </div>
+    </div>
 
-      <button class="close-modal" data-close="cartOverlay">×</button>
-
-      <span class="eyebrow">SUA SELEÇÃO</span>
-      <h2>Meu carrinho</h2>
-
-      <div id="cartItems"></div>
-
-      <div class="cart-total">
+    <div class="cart-footer">
+      <div class="total-line">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">R$ 0,00</strong>
+      </div>
+      <div class="total-line total-final">
         <span>Total</span>
         <strong id="cartTotal">R$ 0,00</strong>
       </div>
-
-      <button class="primary-button full-button" id="checkoutButton">
+      <button class="btn-primary full-width" id="checkoutButton">
         Finalizar pedido →
       </button>
-
+      <p class="secure-note">◈ Resumo do seu pedido</p>
     </div>
-  </div>
+  </aside>
 
-  <!-- SHOWCASE -->
+  <!-- CHECKOUT -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="checkout-modal">
 
-  <div class="overlay" id="showcaseOverlay">
+      <button class="close-button modal-close" id="closeCheckout">✕</button>
 
-    <div class="modal showcase-modal">
+      <div id="checkoutContent">
+        <span class="eyebrow">FINALIZAÇÃO</span>
+        <h2>Seu pedido</h2>
+        <p>Confira os produtos selecionados.</p>
 
-      <button class="close-modal" data-close="showcaseOverlay">×</button>
+        <div id="checkoutSummary" class="checkout-summary"></div>
 
-      <div id="showcaseContent"></div>
-
-    </div>
-  </div>
-
-  <!-- CHECKOUT SOMENTE PIX -->
-
-  <div class="overlay" id="checkoutOverlay">
-
-    <div class="modal checkout-modal">
-
-      <button class="close-modal" data-close="checkoutOverlay">×</button>
-
-      <span class="eyebrow">FINALIZAÇÃO</span>
-      <h2>Seu pedido</h2>
-
-      <div id="orderSummary"></div>
-
-      <div class="checkout-total">
-        Total: <strong id="checkoutTotal">R$ 0,00</strong>
-      </div>
-
-      <div class="payment-option">
-
-        <h3>Pagamento via PIX</h3>
-
-        <p>
-          Realize o pagamento utilizando a chave PIX abaixo.
-          A entrega é realizada após a confirmação do pagamento.
-        </p>
-
-        <div class="pix-box">
-
-          <code id="pixKey">SUA_CHAVE_PIX_AQUI</code>
-
-          <button id="copyPix">
-            Copiar chave
-          </button>
-
+        <div class="total-line total-final">
+          <span>Total do pedido</span>
+          <strong id="checkoutTotal">R$ 0,00</strong>
         </div>
 
+        <p class="checkout-warning">
+          Este checkout registra o resumo do pedido, mas não processa
+          pagamentos. A confirmação financeira precisa ser integrada
+          separadamente.
+        </p>
+
+        <button class="btn-primary full-width" id="confirmOrder">
+          Confirmar pedido
+        </button>
       </div>
 
-      <p class="checkout-notice">
-        A confirmação do pagamento é necessária antes da liberação do produto. O site estático não verifica pagamentos automaticamente.
-      </p>
+      <div class="success-message hidden" id="successMessage">
+        <div class="success-icon">✓</div>
+        <span class="eyebrow">PEDIDO REGISTRADO</span>
+        <h2>Pedido realizado!</h2>
+        <p class="delivery-message">
+          APÓS O PAGAMENTO CONFIRMADO, SEU PRODUTO SERÁ ENTREGUE EM ALGUNS MINUTOS
+        </p>
+        <p class="order-number" id="orderNumber"></p>
+        <button class="btn-primary full-width" id="finishOrder">
+          Voltar para a loja
+        </button>
+      </div>
 
     </div>
   </div>
-
-  <div class="toast" id="toast"></div>
 
   <script src="script.js"></script>
 
