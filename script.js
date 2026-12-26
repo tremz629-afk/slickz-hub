@@ -3,8 +3,6 @@
    SLICKZ HUB - CONFIGURAÇÕES
 ===================================== */
 
-// PERSONALIZE ESTES LINKS ANTES DE PUBLICAR.
-
 const CONFIG = {
   pix: "SUA_CHAVE_PIX_AQUI",
   storageKey: "slickzhub_cart"
@@ -84,7 +82,37 @@ const cartTotal = document.getElementById("cartTotal");
 const checkoutTotal = document.getElementById("checkoutTotal");
 const toast = document.getElementById("toast");
 
+/* =====================================
+   CARRINHO
+===================================== */
+
+function loadCart() {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem(CONFIG.storageKey) || "[]"
+    );
+
+    if (!Array.isArray(saved)) return [];
+
+    return saved.filter(item =>
+      products.some(product => product.id === item.id) &&
+      Number.isInteger(item.quantity) &&
+      item.quantity > 0 &&
+      item.quantity <= 99
+    );
+  } catch {
+    return [];
+  }
+}
+
 let cart = loadCart();
+
+function saveCart() {
+  localStorage.setItem(
+    CONFIG.storageKey,
+    JSON.stringify(cart)
+  );
+}
 
 /* =====================================
    FUNÇÕES GERAIS
@@ -117,36 +145,6 @@ function closeModal(id) {
   if (!document.querySelector(".overlay.active")) {
     document.body.style.overflow = "";
   }
-}
-
-/* =====================================
-   LOCAL STORAGE
-===================================== */
-
-function loadCart() {
-  try {
-    const saved = JSON.parse(
-      localStorage.getItem(CONFIG.storageKey) || "[]"
-    );
-
-    if (!Array.isArray(saved)) return [];
-
-    return saved.filter(item =>
-      products.some(product => product.id === item.id) &&
-      Number.isInteger(item.quantity) &&
-      item.quantity > 0 &&
-      item.quantity <= 99
-    );
-  } catch {
-    return [];
-  }
-}
-
-function saveCart() {
-  localStorage.setItem(
-    CONFIG.storageKey,
-    JSON.stringify(cart)
-  );
 }
 
 /* =====================================
@@ -380,6 +378,7 @@ productGrid.addEventListener("click", event => {
 ===================================== */
 
 document.addEventListener("click", event => {
+
   const removeButton = event.target.closest("[data-remove]");
 
   if (removeButton) {
@@ -415,7 +414,7 @@ document.addEventListener("keydown", event => {
 });
 
 /* =====================================
-   CHECKOUT
+   CHECKOUT PIX
 ===================================== */
 
 document.getElementById("checkoutButton").addEventListener("click", () => {
@@ -430,6 +429,10 @@ document.getElementById("checkoutButton").addEventListener("click", () => {
   closeModal("cartOverlay");
   openModal("checkoutOverlay");
 });
+
+/* =====================================
+   RESUMO DO PEDIDO
+===================================== */
 
 function renderOrderSummary() {
   const summary = document.getElementById("orderSummary");
@@ -449,73 +452,24 @@ function renderOrderSummary() {
 }
 
 /* =====================================
-   COPIAR PIX DEMONSTRATIVO
+   COPIAR CHAVE PIX
 ===================================== */
+
+document.getElementById("pixKey").textContent = CONFIG.pix;
 
 document.getElementById("copyPix").addEventListener("click", async () => {
+
+  if (!CONFIG.pix || CONFIG.pix === "SUA_CHAVE_PIX_AQUI") {
+    showToast("Configure sua chave PIX primeiro.");
+    return;
+  }
+
   try {
     await navigator.clipboard.writeText(CONFIG.pix);
-    showToast("Chave demonstrativa copiada!");
+    showToast("Chave PIX copiada com sucesso!");
   } catch {
-    showToast("Não foi possível copiar. Verifique as permissões.");
+    showToast("Não foi possível copiar a chave PIX.");
   }
-});
-
-/* =====================================
-   GERAR PEDIDO PARA WHATSAPP
-===================================== */
-
-function generateOrderMessage() {
-  let message = "*SLICKZ HUB - NOVO PEDIDO*\n\n";
-
-  cart.forEach(item => {
-    const product = products.find(p => p.id === item.id);
-
-    message += `• ${product.name}\n`;
-    message += `Quantidade: ${item.quantity}\n`;
-    message += `Subtotal: ${formatPrice(product.price * item.quantity)}\n\n`;
-  });
-
-  message += `*TOTAL: ${formatPrice(getCartTotal())}*\n\n`;
-  message += "Gostaria de receber informações sobre o pedido.";
-
-  return message;
-}
-
-document.getElementById("sendOrder").addEventListener("click", () => {
-
-  if (cart.length === 0) return;
-
-  if (!/^\d{12,13}$/.test(CONFIG.whatsapp)) {
-    showToast("Configure o número do WhatsApp no script.js.");
-    return;
-  }
-
-  const url = "https://wa.me/" +
-    CONFIG.whatsapp +
-    "?text=" +
-    encodeURIComponent(generateOrderMessage());
-
-  window.open(url, "_blank", "noopener,noreferrer");
-});
-
-/* =====================================
-   CHECKOUT EXTERNO
-===================================== */
-
-const externalCheckout = document.getElementById("externalCheckout");
-
-externalCheckout.addEventListener("click", event => {
-
-  if (CONFIG.checkout === "https://www.mercadopago.com.br/") {
-    event.preventDefault();
-    showToast("Configure seu link de pagamento oficial.");
-    return;
-  }
-
-  externalCheckout.href = CONFIG.checkout;
-  externalCheckout.target = "_blank";
-  externalCheckout.rel = "noopener noreferrer";
 });
 
 /* =====================================
@@ -561,15 +515,6 @@ navLinks.querySelectorAll("a").forEach(link => {
     navLinks.classList.remove("active");
   });
 });
-
-/* =====================================
-   CONFIGURAR LINKS DO RODAPÉ
-===================================== */
-
-document.getElementById("discordLink").href = CONFIG.discord;
-
-document.getElementById("whatsappLink").href =
-  "https://wa.me/" + CONFIG.whatsapp;
 
 /* =====================================
    INICIALIZAÇÃO
