@@ -1,111 +1,175 @@
 
-/* =====================================
-   SLICKZ HUB - CONFIGURAÇÕES
-===================================== */
+/* =====================================================
+   SLICKZ HUB - CONFIGURAÇÕES PRINCIPAIS
+   EDITE OS PRODUTOS NESTA ÁREA
+===================================================== */
 
 const CONFIG = {
-  pix: "SUA_CHAVE_PIX_AQUI",
-  storageKey: "slickzhub_cart"
+
+  storeName: "SLICKZ HUB",
+
+  currency: "BRL",
+
+  storageKey: "slickzhub_cart",
+
+  products: [
+
+    {
+      id: 1,
+      name: "Maru Hub",
+      price: 19.90,
+      oldPrice: 29.90,
+      sales: "+200 vendas",
+      badge: "PREMIUM",
+      icon: "🌊",
+      image: "",
+      theme: "blue",
+      description: "Recurso digital Premium com uma experiência organizada e intuitiva.",
+      features: [
+        "Interface organizada",
+        "Atualizações conforme disponibilidade",
+        "Informações detalhadas",
+        "Acesso conforme condições do produto"
+      ],
+      available: true
+    },
+
+    {
+      id: 2,
+      name: "Hoho Hub",
+      price: 24.90,
+      oldPrice: 34.90,
+      sales: "+400 vendas",
+      badge: "HOT",
+      icon: "🔥",
+      image: "",
+      theme: "orange",
+      description: "Uma opção Premium da nossa coleção, com apresentação exclusiva e recursos digitais.",
+      features: [
+        "Experiência Premium",
+        "Interface intuitiva",
+        "Informações transparentes",
+        "Recursos conforme descrição"
+      ],
+      available: true
+    },
+
+    {
+      id: 3,
+      name: "Banana Cat",
+      price: 14.90,
+      oldPrice: 19.90,
+      sales: "+300 vendas",
+      badge: "POPULAR",
+      icon: "🍌",
+      image: "",
+      theme: "yellow",
+      description: "Produto digital da coleção SLICKZ HUB com uma proposta diferenciada.",
+      features: [
+        "Produto digital",
+        "Apresentação exclusiva",
+        "Informações detalhadas",
+        "Condições descritas na oferta"
+      ],
+      available: true
+    }
+
+  ],
+
+  reviews: [
+    // Adicione avaliações REAIS aqui.
+    // Exemplo:
+    // {
+    //   name: "Nome do cliente",
+    //   text: "Escreva aqui a avaliação real.",
+    //   stars: 5
+    // }
+  ],
+
+  faqs: [
+    {
+      question: "Como funciona a compra?",
+      answer: "Escolha seu produto, adicione ao carrinho, confira o pedido e avance para a finalização."
+    },
+    {
+      question: "Como funciona a entrega?",
+      answer: "A entrega ocorre após a confirmação do pagamento, respeitando as condições e disponibilidade informadas para o produto."
+    },
+    {
+      question: "Os produtos são digitais?",
+      answer: "Sim. Os produtos apresentados nesta loja são recursos digitais."
+    },
+    {
+      question: "Posso comprar mais de um produto?",
+      answer: "Sim. Você pode adicionar diferentes produtos ao carrinho e conferir o valor total antes de finalizar."
+    },
+    {
+      question: "Como posso saber o preço?",
+      answer: "Os preços atualizados aparecem diretamente nos cards dos produtos e no carrinho."
+    }
+  ]
+
 };
 
-/* =====================================
-   PRODUTOS
-===================================== */
 
-const products = [
-  {
-    id: 1,
-    name: "Blox Fruits UI Kit",
-    tag: "MAIS VENDIDO",
-    emoji: "🏴‍☠️",
-    price: 19.90,
-    description: "Pacote de interface temática para projetos inspirados em aventuras piratas.",
-    features: [
-      "Interface personalizável",
-      "Elementos de navegação",
-      "Design gamer premium"
-    ],
-    details: "Um pacote de elementos visuais para desenvolver interfaces próprias no Roblox Studio. Inclui componentes organizados e personalizáveis."
-  },
-  {
-    id: 2,
-    name: "Brookhaven Map Kit",
-    tag: "ATUALIZADO",
-    emoji: "🏡",
-    price: 24.90,
-    description: "Recursos de construção e decoração para experiências de cidade.",
-    features: [
-      "Elementos de cenário",
-      "Modelos de decoração",
-      "Componentes editáveis"
-    ],
-    details: "Um conjunto de recursos para criação de cenários urbanos, casas e ambientes de roleplay no Roblox Studio."
-  },
-  {
-    id: 3,
-    name: "Blade Ball VFX Pack",
-    tag: "NOVO",
-    emoji: "⚔️",
-    price: 14.90,
-    description: "Efeitos visuais para projetos de ação e experiências competitivas.",
-    features: [
-      "Efeitos de partículas",
-      "Animações visuais",
-      "Elementos personalizáveis"
-    ],
-    details: "Pacote de efeitos visuais para criar experiências de ação próprias. Os recursos podem ser ajustados no Roblox Studio."
-  },
-  {
-    id: 4,
-    name: "Pet Simulator UI Pack",
-    tag: "PREMIUM",
-    emoji: "🐾",
-    price: 29.90,
-    description: "Elementos de interface para projetos de colecionáveis e mascotes.",
-    features: [
-      "Painéis de coleção",
-      "Elementos de inventário",
-      "Interface responsiva"
-    ],
-    details: "Kit de interface para jogos de coleção, mascotes e inventário. Inclui elementos editáveis para seus próprios projetos."
-  }
-];
-
-/* =====================================
+/* =====================================================
    ELEMENTOS
-===================================== */
+===================================================== */
 
-const productGrid = document.getElementById("productGrid");
-const cartCount = document.getElementById("cartCount");
-const cartItems = document.getElementById("cartItems");
-const cartTotal = document.getElementById("cartTotal");
-const checkoutTotal = document.getElementById("checkoutTotal");
-const toast = document.getElementById("toast");
+const $ = (selector) => document.querySelector(selector);
 
-/* =====================================
-   CARRINHO
-===================================== */
+const productsGrid = $("#productsGrid");
+const reviewsGrid = $("#reviewsGrid");
+const faqList = $("#faqList");
+
+const cartDrawer = $("#cartDrawer");
+const overlay = $("#overlay");
+
+const checkoutModal = $("#checkoutModal");
+
+let cart = loadCart();
+
+
+/* =====================================================
+   FUNÇÕES AUXILIARES
+===================================================== */
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+function money(value) {
+  return Number(value).toLocaleString("pt-BR", {
+    style: "currency",
+    currency: CONFIG.currency
+  });
+}
 
 function loadCart() {
   try {
     const saved = JSON.parse(
-      localStorage.getItem(CONFIG.storageKey) || "[]"
+      localStorage.getItem(CONFIG.storageKey)
     );
 
     if (!Array.isArray(saved)) return [];
 
     return saved.filter(item =>
-      products.some(product => product.id === item.id) &&
+      Number.isInteger(item.id) &&
       Number.isInteger(item.quantity) &&
       item.quantity > 0 &&
-      item.quantity <= 99
+      CONFIG.products.some(p => p.id === item.id)
     );
+
   } catch {
     return [];
   }
 }
-
-let cart = loadCart();
 
 function saveCart() {
   localStorage.setItem(
@@ -114,111 +178,125 @@ function saveCart() {
   );
 }
 
-/* =====================================
-   FUNÇÕES GERAIS
-===================================== */
-
-function formatPrice(value) {
-  return value.toLocaleString("pt-BR", {
-    style: "currency",
-    currency: "BRL"
-  });
+function getProduct(id) {
+  return CONFIG.products.find(product => product.id === id);
 }
 
-function showToast(message) {
-  toast.textContent = message;
-  toast.classList.add("show");
+function getCartTotal() {
+  return cart.reduce((total, item) => {
+    const product = getProduct(item.id);
 
-  setTimeout(() => {
-    toast.classList.remove("show");
-  }, 2500);
+    return product
+      ? total + product.price * item.quantity
+      : total;
+
+  }, 0);
 }
 
-function openModal(id) {
-  document.getElementById(id).classList.add("active");
-  document.body.style.overflow = "hidden";
-}
 
-function closeModal(id) {
-  document.getElementById(id).classList.remove("active");
-
-  if (!document.querySelector(".overlay.active")) {
-    document.body.style.overflow = "";
-  }
-}
-
-/* =====================================
-   RENDERIZAR PRODUTOS
-===================================== */
+/* =====================================================
+   RENDERIZAÇÃO DOS PRODUTOS
+===================================================== */
 
 function renderProducts() {
-  productGrid.innerHTML = products.map(product => `
-    <article class="product-card">
 
-      <div class="product-image">
-        <span class="product-emoji">${product.emoji}</span>
-        <span class="product-tag">${product.tag}</span>
-      </div>
+  productsGrid.innerHTML = CONFIG.products.map(product => {
 
-      <div class="product-info">
+    const imageContent = product.image
+      ? `<img src="${escapeHTML(product.image)}"
+           alt="${escapeHTML(product.name)}"
+           class="product-image">`
+      : `<div class="product-placeholder ${escapeHTML(product.theme)}">
+           <span>${escapeHTML(product.icon)}</span>
+           <small>SLICKZ PREMIUM</small>
+         </div>`;
 
-        <h3>${product.name}</h3>
+    const features = product.features.map(feature =>
+      `<li>✓ ${escapeHTML(feature)}</li>`
+    ).join("");
 
-        <p>${product.description}</p>
+    return `
+      <article class="product-card">
 
-        <ul>
-          ${product.features.map(feature => `
-            <li>${feature}</li>
-          `).join("")}
-        </ul>
+        <div class="product-image-wrapper">
 
-        <div class="product-price">
-          <strong>${formatPrice(product.price)}</strong>
-        </div>
+          ${imageContent}
 
-        <div class="product-actions">
+          <span class="product-badge ${escapeHTML(product.theme)}">
+            ${escapeHTML(product.badge)}
+          </span>
 
-          <button
-            class="primary-button"
-            data-add="${product.id}"
-          >
-            + Adicionar ao carrinho
-          </button>
-
-          <button
-            class="showcase-button"
-            data-showcase="${product.id}"
-          >
-            Ver Showcase ↗
-          </button>
+          <span class="sales-tag">
+            ${escapeHTML(product.sales)}
+          </span>
 
         </div>
-      </div>
-    </article>
-  `).join("");
+
+        <div class="product-info">
+
+          <span class="product-category">
+            SLICKZ COLLECTION
+          </span>
+
+          <h3>${escapeHTML(product.name)}</h3>
+
+          <p class="product-description">
+            ${escapeHTML(product.description)}
+          </p>
+
+          <ul class="product-features">
+            ${features}
+          </ul>
+
+          <div class="product-price">
+
+            <div>
+              <strong>${money(product.price)}</strong>
+
+              ${product.oldPrice > product.price
+                ? `<del>${money(product.oldPrice)}</del>`
+                : ""}
+            </div>
+
+          </div>
+
+          <button
+            class="btn-primary full-width add-cart"
+            data-id="${product.id}"
+            ${!product.available ? "disabled" : ""}
+          >
+            ${product.available
+              ? "Adicionar ao carrinho →"
+              : "Indisponível"}
+          </button>
+
+        </div>
+
+      </article>
+    `;
+
+  }).join("");
+
 }
 
-/* =====================================
-   ADICIONAR PRODUTOS
-===================================== */
+
+/* =====================================================
+   CARRINHO
+===================================================== */
 
 function addToCart(id) {
-  const product = products.find(item => item.id === id);
 
-  if (!product) return;
+  const product = getProduct(id);
+
+  if (!product || !product.available) return;
 
   const existing = cart.find(item => item.id === id);
 
   if (existing) {
-    if (existing.quantity >= 99) {
-      showToast("Limite de unidades atingido.");
-      return;
-    }
-
     existing.quantity++;
   } else {
     cart.push({
-      id: product.id,
+      id,
       quantity: 1
     });
   }
@@ -226,301 +304,458 @@ function addToCart(id) {
   saveCart();
   renderCart();
 
-  showToast(product.name + " adicionado ao carrinho!");
+  openCart();
+
 }
 
-/* =====================================
-   REMOVER PRODUTOS
-===================================== */
-
 function removeFromCart(id) {
+
   cart = cart.filter(item => item.id !== id);
 
   saveCart();
   renderCart();
 
-  showToast("Produto removido.");
 }
 
-/* =====================================
-   CALCULAR TOTAL
-===================================== */
+function changeQuantity(id, amount) {
 
-function getCartTotal() {
-  return cart.reduce((total, item) => {
-    const product = products.find(p => p.id === item.id);
+  const item = cart.find(item => item.id === id);
 
-    return total + (product.price * item.quantity);
-  }, 0);
+  if (!item) return;
+
+  item.quantity += amount;
+
+  if (item.quantity <= 0) {
+    removeFromCart(id);
+    return;
+  }
+
+  saveCart();
+  renderCart();
+
 }
-
-function getCartCount() {
-  return cart.reduce((total, item) => {
-    return total + item.quantity;
-  }, 0);
-}
-
-/* =====================================
-   RENDERIZAR CARRINHO
-===================================== */
 
 function renderCart() {
-  cartCount.textContent = getCartCount();
+
+  const totalItems = cart.reduce(
+    (sum, item) => sum + item.quantity,
+    0
+  );
+
+  $("#cartCount").textContent = totalItems;
 
   if (cart.length === 0) {
-    cartItems.innerHTML = `
+
+    $("#cartItems").innerHTML = `
       <div class="empty-cart">
-        🛒 Seu carrinho está vazio.
-        <p>Explore nossos produtos!</p>
+        <span>🛒</span>
+        <h3>Seu carrinho está vazio</h3>
+        <p>Adicione algum produto para continuar.</p>
       </div>
     `;
 
-    cartTotal.textContent = formatPrice(0);
-    return;
-  }
+  } else {
 
-  cartItems.innerHTML = cart.map(item => {
-    const product = products.find(p => p.id === item.id);
+    $("#cartItems").innerHTML = cart.map(item => {
 
-    return `
-      <div class="cart-item">
+      const product = getProduct(item.id);
 
-        <div>
-          <h4>${product.name}</h4>
-          <small>
-            ${item.quantity} x ${formatPrice(product.price)}
-          </small>
-        </div>
+      if (!product) return "";
 
-        <div>
+      return `
+        <div class="cart-item">
+
+          <div class="cart-item-icon">
+            ${escapeHTML(product.icon)}
+          </div>
+
+          <div class="cart-item-info">
+
+            <h3>${escapeHTML(product.name)}</h3>
+
+            <strong>${money(product.price)}</strong>
+
+            <div class="quantity-controls">
+
+              <button data-action="decrease" data-id="${item.id}">−</button>
+
+              <span>${item.quantity}</span>
+
+              <button data-action="increase" data-id="${item.id}">+</button>
+
+            </div>
+
+          </div>
+
           <button
             class="remove-item"
-            data-remove="${product.id}"
-          >
-            Remover
-          </button>
+            data-action="remove"
+            data-id="${item.id}"
+            aria-label="Remover produto"
+          >✕</button>
+
+        </div>
+      `;
+
+    }).join("");
+
+  }
+
+  $("#cartSubtotal").textContent = money(getCartTotal());
+  $("#cartTotal").textContent = money(getCartTotal());
+
+  $("#checkoutButton").disabled = cart.length === 0;
+
+}
+
+
+/* =====================================================
+   ABRIR E FECHAR CARRINHO
+===================================================== */
+
+function openCart() {
+
+  cartDrawer.classList.add("active");
+  overlay.classList.add("active");
+
+  document.body.classList.add("no-scroll");
+
+}
+
+function closeCart() {
+
+  cartDrawer.classList.remove("active");
+  overlay.classList.remove("active");
+
+  document.body.classList.remove("no-scroll");
+
+}
+
+$("#openCart").addEventListener("click", openCart);
+$("#closeCart").addEventListener("click", closeCart);
+overlay.addEventListener("click", closeCart);
+
+
+/* =====================================================
+   EVENTOS DO CARRINHO
+===================================================== */
+
+$("#productsGrid").addEventListener("click", event => {
+
+  const button = event.target.closest(".add-cart");
+
+  if (!button) return;
+
+  addToCart(Number(button.dataset.id));
+
+});
+
+$("#cartItems").addEventListener("click", event => {
+
+  const button = event.target.closest("[data-action]");
+
+  if (!button) return;
+
+  const id = Number(button.dataset.id);
+
+  switch (button.dataset.action) {
+
+    case "remove":
+      removeFromCart(id);
+      break;
+
+    case "increase":
+      changeQuantity(id, 1);
+      break;
+
+    case "decrease":
+      changeQuantity(id, -1);
+      break;
+
+  }
+
+});
+
+
+/* =====================================================
+   CHECKOUT
+===================================================== */
+
+function openCheckout() {
+
+  if (cart.length === 0) return;
+
+  closeCart();
+
+  const summary = $("#checkoutSummary");
+
+  summary.innerHTML = cart.map(item => {
+
+    const product = getProduct(item.id);
+
+    return `
+      <div class="checkout-product">
+
+        <div>
+          <strong>${escapeHTML(product.name)}</strong>
+          <span>Quantidade: ${item.quantity}</span>
+        </div>
+
+        <strong>
+          ${money(product.price * item.quantity)}
+        </strong>
+
+      </div>
+    `;
+
+  }).join("");
+
+  $("#checkoutTotal").textContent = money(getCartTotal());
+
+  $("#checkoutContent").classList.remove("hidden");
+  $("#successMessage").classList.add("hidden");
+
+  checkoutModal.classList.add("active");
+
+  document.body.classList.add("no-scroll");
+
+}
+
+function closeCheckout() {
+
+  checkoutModal.classList.remove("active");
+
+  document.body.classList.remove("no-scroll");
+
+}
+
+$("#checkoutButton").addEventListener("click", openCheckout);
+
+$("#closeCheckout").addEventListener("click", closeCheckout);
+
+$("#confirmOrder").addEventListener("click", () => {
+
+  if (cart.length === 0) return;
+
+  const orderId = "SLK-" +
+    Date.now().toString().slice(-8);
+
+  $("#orderNumber").textContent =
+    "Pedido: " + orderId;
+
+  $("#checkoutContent").classList.add("hidden");
+  $("#successMessage").classList.remove("hidden");
+
+  // O pedido é registrado apenas nesta sessão.
+  // Integre um backend para registrar pedidos de verdade.
+
+  cart = [];
+
+  saveCart();
+  renderCart();
+
+});
+
+$("#finishOrder").addEventListener("click", () => {
+
+  closeCheckout();
+
+  window.location.hash = "inicio";
+
+});
+
+
+/* =====================================================
+   DEPOIMENTOS
+   SOMENTE AVALIAÇÕES REAIS
+===================================================== */
+
+function renderReviews() {
+
+  if (CONFIG.reviews.length === 0) {
+
+    reviewsGrid.innerHTML = `
+      <div class="review-empty">
+        <span>✦</span>
+        <h3>Depoimentos em breve</h3>
+        <p>
+          As avaliações reais dos clientes aparecerão
+          nesta seção.
+        </p>
+      </div>
+    `;
+
+    return;
+  }
+
+  reviewsGrid.innerHTML = CONFIG.reviews.map(review => {
+
+    const stars = "★".repeat(
+      Math.min(5, Math.max(0, Number(review.stars) || 0))
+    );
+
+    return `
+      <article class="review-card">
+
+        <div class="review-stars">${stars}</div>
+
+        <p>"${escapeHTML(review.text)}"</p>
+
+        <div class="review-author">
+          <div class="review-avatar">✦</div>
+          <strong>${escapeHTML(review.name)}</strong>
+        </div>
+
+      </article>
+    `;
+
+  }).join("");
+
+}
+
+
+/* =====================================================
+   FAQ
+===================================================== */
+
+function renderFAQ() {
+
+  faqList.innerHTML = CONFIG.faqs.map((faq, index) => {
+
+    return `
+      <div class="faq-item">
+
+        <button class="faq-question" aria-expanded="false">
+          <span>${escapeHTML(faq.question)}</span>
+          <span class="faq-icon">+</span>
+        </button>
+
+        <div class="faq-answer">
+          <p>${escapeHTML(faq.answer)}</p>
         </div>
 
       </div>
     `;
+
   }).join("");
 
-  cartTotal.textContent = formatPrice(getCartTotal());
 }
 
-/* =====================================
-   SHOWCASE
-===================================== */
+faqList.addEventListener("click", event => {
 
-function showShowcase(id) {
-  const product = products.find(item => item.id === id);
+  const button = event.target.closest(".faq-question");
 
-  if (!product) return;
+  if (!button) return;
 
-  document.getElementById("showcaseContent").innerHTML = `
-    <div class="showcase-banner">
-      ${product.emoji}
-    </div>
+  const item = button.parentElement;
 
-    <span class="eyebrow">${product.tag}</span>
+  const isOpen = item.classList.contains("open");
 
-    <h2>${product.name}</h2>
+  document.querySelectorAll(".faq-item").forEach(faq => {
 
-    <p>${product.details}</p>
+    faq.classList.remove("open");
 
-    <ul>
-      ${product.features.map(feature => `
-        <li>${feature}</li>
-      `).join("")}
-    </ul>
+    faq.querySelector(".faq-question")
+      .setAttribute("aria-expanded", "false");
 
-    <h3>${formatPrice(product.price)}</h3>
-
-    <button
-      class="primary-button full-button"
-      data-add="${product.id}"
-    >
-      Adicionar ao carrinho
-    </button>
-  `;
-
-  openModal("showcaseOverlay");
-}
-
-/* =====================================
-   ABRIR CARRINHO
-===================================== */
-
-document.getElementById("openCart").addEventListener("click", () => {
-  renderCart();
-  openModal("cartOverlay");
-});
-
-/* =====================================
-   EVENTOS DOS PRODUTOS
-===================================== */
-
-productGrid.addEventListener("click", event => {
-  const addButton = event.target.closest("[data-add]");
-  const showcaseButton = event.target.closest("[data-showcase]");
-
-  if (addButton) {
-    addToCart(Number(addButton.dataset.add));
-  }
-
-  if (showcaseButton) {
-    showShowcase(Number(showcaseButton.dataset.showcase));
-  }
-});
-
-/* =====================================
-   EVENTOS DOS MODAIS
-===================================== */
-
-document.addEventListener("click", event => {
-
-  const removeButton = event.target.closest("[data-remove]");
-
-  if (removeButton) {
-    removeFromCart(Number(removeButton.dataset.remove));
-  }
-
-  const addButton = event.target.closest("[data-add]");
-
-  if (addButton && !productGrid.contains(addButton)) {
-    const id = Number(addButton.dataset.add);
-
-    addToCart(id);
-    closeModal("showcaseOverlay");
-  }
-
-  const closeButton = event.target.closest("[data-close]");
-
-  if (closeButton) {
-    closeModal(closeButton.dataset.close);
-  }
-
-  if (event.target.classList.contains("overlay")) {
-    closeModal(event.target.id);
-  }
-});
-
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    document.querySelectorAll(".overlay.active").forEach(modal => {
-      closeModal(modal.id);
-    });
-  }
-});
-
-/* =====================================
-   CHECKOUT PIX
-===================================== */
-
-document.getElementById("checkoutButton").addEventListener("click", () => {
-
-  if (cart.length === 0) {
-    showToast("Adicione algum produto primeiro!");
-    return;
-  }
-
-  renderOrderSummary();
-
-  closeModal("cartOverlay");
-  openModal("checkoutOverlay");
-});
-
-/* =====================================
-   RESUMO DO PEDIDO
-===================================== */
-
-function renderOrderSummary() {
-  const summary = document.getElementById("orderSummary");
-
-  summary.innerHTML = cart.map(item => {
-    const product = products.find(p => p.id === item.id);
-
-    return `
-      <div class="order-line">
-        <span>${product.name} x${item.quantity}</span>
-        <strong>${formatPrice(product.price * item.quantity)}</strong>
-      </div>
-    `;
-  }).join("");
-
-  checkoutTotal.textContent = formatPrice(getCartTotal());
-}
-
-/* =====================================
-   COPIAR CHAVE PIX
-===================================== */
-
-document.getElementById("pixKey").textContent = CONFIG.pix;
-
-document.getElementById("copyPix").addEventListener("click", async () => {
-
-  if (!CONFIG.pix || CONFIG.pix === "SUA_CHAVE_PIX_AQUI") {
-    showToast("Configure sua chave PIX primeiro.");
-    return;
-  }
-
-  try {
-    await navigator.clipboard.writeText(CONFIG.pix);
-    showToast("Chave PIX copiada com sucesso!");
-  } catch {
-    showToast("Não foi possível copiar a chave PIX.");
-  }
-});
-
-/* =====================================
-   FAQ INTERATIVO
-===================================== */
-
-document.querySelectorAll(".faq-question").forEach(button => {
-
-  button.addEventListener("click", () => {
-
-    const currentItem = button.parentElement;
-
-    document.querySelectorAll(".faq-item").forEach(item => {
-      if (item !== currentItem) {
-        item.classList.remove("active");
-        item.querySelector(".faq-question span").textContent = "+";
-      }
-    });
-
-    currentItem.classList.toggle("active");
-
-    const symbol = button.querySelector("span");
-
-    symbol.textContent = currentItem.classList.contains("active")
-      ? "−"
-      : "+";
   });
+
+  if (!isOpen) {
+
+    item.classList.add("open");
+
+    button.setAttribute("aria-expanded", "true");
+
+  }
+
 });
 
-/* =====================================
+
+/* =====================================================
    MENU MOBILE
-===================================== */
+===================================================== */
 
-const menuButton = document.getElementById("menuButton");
-const navLinks = document.getElementById("navLinks");
+const menuToggle = $("#menuToggle");
+const navigation = $("#navigation");
 
-menuButton.addEventListener("click", () => {
-  navLinks.classList.toggle("active");
+menuToggle.addEventListener("click", () => {
+
+  navigation.classList.toggle("active");
+
+  menuToggle.textContent =
+    navigation.classList.contains("active") ? "✕" : "☰";
+
 });
 
-navLinks.querySelectorAll("a").forEach(link => {
+navigation.querySelectorAll("a").forEach(link => {
+
   link.addEventListener("click", () => {
-    navLinks.classList.remove("active");
+
+    navigation.classList.remove("active");
+
+    menuToggle.textContent = "☰";
+
   });
+
 });
 
-/* =====================================
+
+/* =====================================================
+   ANIMAÇÕES DE ENTRADA
+===================================================== */
+
+const observer = new IntersectionObserver(entries => {
+
+  entries.forEach(entry => {
+
+    if (entry.isIntersecting) {
+
+      entry.target.classList.add("visible");
+
+      observer.unobserve(entry.target);
+
+    }
+
+  });
+
+}, {
+  threshold: 0.12
+});
+
+function setupAnimations() {
+
+  document.querySelectorAll(
+    ".product-card, .benefit, .review-card, .about-content, .about-visual"
+  ).forEach(element => {
+
+    element.classList.add("reveal");
+
+    observer.observe(element);
+
+  });
+
+}
+
+
+/* =====================================================
    INICIALIZAÇÃO
-===================================== */
+===================================================== */
 
-renderProducts();
-renderCart();
+function initStore() {
 
-console.log("SLICKZ HUB iniciado com sucesso.");
+  renderProducts();
+
+  renderCart();
+
+  renderReviews();
+
+  renderFAQ();
+
+  setupAnimations();
+
+  $("#currentYear").textContent =
+    new Date().getFullYear();
+
+}
+
+initStore();
